@@ -1,6 +1,7 @@
 {
 	"name": "@kithamm/action-response",
-	"version": "0.1.0",
+	"version": "0.1.1",
+	"private": true,
 	"description": "Typed response shape and helpers for Next.js Server Actions (success/error, payloads, form field errors).",
 	"main": "./index.ts",
 	"types": "./index.ts",
@@ -9,12 +10,8 @@
 		"README.md"
 	],
 	"scripts": {
-		"build": "tsc -p tsconfig.build.json"
-	},
-	"publishConfig": {
-		"registry": "https://npm.pkg.github.com",
-		"main": "./dist/index.js",
-		"types": "./dist/index.d.ts"
+		"build": "tsc -p tsconfig.build.json",
+		"release": "npm run build && node scripts/prepare-dist-manifest.mjs && npm publish ./dist"
 	},
 	"dependencies": {
 		"zod": "^4.4.3"
