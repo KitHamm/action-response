@@ -1,6 +1,6 @@
 {
 	"name": "@kithamm/action-response",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"private": true,
 	"description": "Typed response shape and helpers for Next.js Server Actions (success/error, payloads, form field errors).",
 	"main": "./index.ts",

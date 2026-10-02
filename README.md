@@ -70,10 +70,32 @@ export async function createThing(formData: FormData): Promise<ActionFormRespons
 `ActionFormPayloadResponse<TSchema, TPayload>` combines both: a payload on
 success, per-field errors on validation failure.
 
+### Confirmation / structured error payloads
+
+`errPayload` returns a failure that carries typed data, e.g. to ask the client
+to confirm before proceeding. Use code `"CONFIRM"` and render the payload
+client-side instead of encoding it in a message or field error.
+
+```ts
+import { ActionConfirmResponse, errPayload, ok } from "@kithamm/action-response";
+
+type Offer = { id: string; title: string; startDate: string; endDate: string };
+
+export async function blockDates(input: Input, confirm = false): Promise<ActionConfirmResponse<{ offers: Offer[] }>> {
+	const offers = await findOffersInTheWay(input);
+	if (offers.length && !confirm) return errPayload("These dates have an offer on them.", { offers }, "CONFIRM");
+	// ...
+	return ok("Dates blocked");
+}
+```
+
+Client: `if (!res.ok && res.code === "CONFIRM") showModal(res.payload.offers)`.
+
 ## API
 
 - `ok(message)` / `okPayload(message, payload)` — success responses
 - `err(message, code?)` — error response (`code` is one of `RESPONSE_CODE`)
+- `errPayload(message, payload, code?)` — error response carrying a typed payload
 - `errForm(message, zodError?, code?)` — error response with per-field messages
-- Types: `ActionResponse`, `ActionPayloadResponse<T>`, `ActionFormResponse<TSchema>`,
+- Types: `ActionResponse`, `ActionPayloadResponse<T>`, `ActionConfirmResponse<T>`, `ResponseErrorPayload<T>`, `ActionFormResponse<TSchema>`,
   `ActionFormPayloadResponse<TSchema, TPayload>`, `FormFields<TSchema>`, `RESPONSE_CODE`
