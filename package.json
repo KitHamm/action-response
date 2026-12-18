@@ -5,18 +5,22 @@
 	"description": "Typed response shape and helpers for Next.js Server Actions (success/error, payloads, form field errors).",
 	"main": "./index.ts",
 	"types": "./index.ts",
-	"files": [
-		"dist",
-		"README.md"
-	],
 	"scripts": {
 		"build": "tsc -p tsconfig.build.json",
-		"release": "npm run build && node scripts/prepare-dist-manifest.mjs && npm publish ./dist"
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
 		"zod": "^4.4.3"
 	},
 	"devDependencies": {
-		"typescript": "^5"
+		"typescript": "^5",
+		"vitest": "^5.1.2"
+	},
+	"license": "MIT",
+	"author": "Kit Hamm",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/KitHamm/action-response.git"
 	}
 }
